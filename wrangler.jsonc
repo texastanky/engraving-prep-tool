@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "engraving-prep-tool",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "vars": { "NODE_ENV": "production", "AUTH_DISABLE_REGISTRATION": "true", "AUTH_COOKIE_SECURE": "true" },
+  // licensing.js resolves files next to itself; Workers have no import.meta.url.
+  "define": { "import.meta.url": "\"file:///bundle/server/licensing.js\"" },
+  "rules": [{ "type": "Text", "globs": ["**/*.pem"], "fallthrough": true }]
+}
